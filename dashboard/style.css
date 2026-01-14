@@ -1,0 +1,879 @@
+/* BMW i3 Diagnostics Platform - Styles */
+
+:root {
+    /* BMW Brand Colors */
+    --bmw-blue: #0066B1;
+    --bmw-blue-dark: #004A82;
+    --bmw-blue-light: #1A8FE3;
+
+    /* UI Colors */
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #1f2940;
+    --bg-input: #2a3550;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --text-muted: #718096;
+
+    --border-color: #2d3748;
+    --border-light: #4a5568;
+
+    /* Status Colors */
+    --success: #48bb78;
+    --warning: #ed8936;
+    --danger: #f56565;
+    --info: #4299e1;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Fonts */
+    --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-left {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+}
+
+.header-left h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--bmw-blue-light);
+}
+
+.version {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--danger);
+}
+
+.status-dot.connected {
+    background: var(--success);
+}
+
+.host-input {
+    width: 150px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.timestamp {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: var(--border-color);
+}
+
+.btn-primary {
+    background: var(--bmw-blue);
+    border-color: var(--bmw-blue);
+}
+
+.btn-primary:hover {
+    background: var(--bmw-blue-dark);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Navigation Tabs */
+.tabs {
+    display: flex;
+    gap: 0;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 var(--spacing-lg);
+}
+
+.tab {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab.active {
+    color: var(--bmw-blue-light);
+    border-bottom-color: var(--bmw-blue);
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Battery Card */
+.battery-gauge {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.gauge-container {
+    position: relative;
+    text-align: center;
+}
+
+.gauge-value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--bmw-blue-light);
+}
+
+.gauge-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.battery-stats, .vehicle-stats, .rex-stats, .cell-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat.large {
+    grid-column: span 2;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.stat.large .stat-value {
+    font-size: 3rem;
+}
+
+.stat-unit {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* REX Card */
+.rex-indicator {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-md);
+}
+
+.rex-status-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.rex-indicator.running .rex-status-text {
+    color: var(--success);
+}
+
+/* Stat Row */
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+/* ECU Grid */
+.ecu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.ecu-grid .ecu-item {
+    padding: var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.ecu-grid .ecu-item.active {
+    background: rgba(72, 187, 120, 0.2);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+/* Chart Card */
+.chart-card {
+    grid-column: span 2;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Inputs */
+.input, .select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.input:focus, .select:focus {
+    outline: none;
+    border-color: var(--bmw-blue);
+}
+
+.input.input-small {
+    width: 100px;
+}
+
+.input.mono {
+    font-family: var(--font-mono);
+}
+
+.select {
+    cursor: pointer;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ECU Explorer */
+.ecu-explorer {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-lg);
+}
+
+.ecu-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.ecu-card {
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ecu-card:hover {
+    border-color: var(--bmw-blue);
+}
+
+.ecu-card.selected {
+    border-color: var(--bmw-blue-light);
+    background: rgba(0, 102, 177, 0.1);
+}
+
+.ecu-card .ecu-address {
+    font-family: var(--font-mono);
+    color: var(--bmw-blue-light);
+}
+
+.ecu-card .ecu-name {
+    font-weight: 500;
+}
+
+.ecu-details {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* DID Browser */
+.did-browser {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--spacing-lg);
+}
+
+.did-catalog {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.did-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: 4px;
+    margin-bottom: var(--spacing-xs);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+}
+
+.did-item:hover {
+    background: var(--border-color);
+}
+
+.did-item .did-id {
+    color: var(--bmw-blue-light);
+}
+
+.did-item .did-value {
+    color: var(--text-muted);
+}
+
+.did-details {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.value-hex, .value-decoded {
+    margin-bottom: var(--spacing-md);
+}
+
+.value-hex label, .value-decoded label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.byte-editor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-md);
+}
+
+.byte-editor .byte {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: center;
+    line-height: 36px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+/* Coding Parameters */
+.coding-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.coding-ecu {
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.coding-ecu-header {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-lg);
+    cursor: pointer;
+    background: var(--bg-secondary);
+}
+
+.coding-ecu-header:hover {
+    background: var(--border-color);
+}
+
+.coding-params {
+    padding: var(--spacing-md);
+    display: none;
+}
+
+.coding-ecu.open .coding-params {
+    display: block;
+}
+
+.coding-param {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.coding-param:last-child {
+    border-bottom: none;
+}
+
+.param-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+}
+
+.param-name {
+    font-weight: 500;
+}
+
+.param-raw {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.param-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.param-value {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.param-warning {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(237, 137, 54, 0.1);
+    border-left: 3px solid var(--warning);
+    font-size: 0.875rem;
+    color: var(--warning);
+    margin-top: var(--spacing-sm);
+}
+
+/* Calibration */
+.cal-warning {
+    padding: var(--spacing-md);
+    background: rgba(245, 101, 101, 0.1);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+    color: var(--danger);
+}
+
+.cal-table {
+    overflow-x: auto;
+}
+
+.cal-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cal-table th, .cal-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cal-table th {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.cal-table td {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+}
+
+/* CAN Bus */
+.can-view {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--spacing-lg);
+}
+
+.can-messages {
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-height: 60vh;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.can-message {
+    display: flex;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.can-message .timestamp {
+    width: 100px;
+    color: var(--text-muted);
+}
+
+.can-message .can-id {
+    width: 80px;
+    color: var(--bmw-blue-light);
+}
+
+.can-message .can-data {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+.can-inject {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.can-inject h4 {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.inject-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Video */
+.video-view {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: var(--spacing-lg);
+}
+
+.video-container {
+    position: relative;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 8/3;
+}
+
+.video-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.video-info {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.video-info p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Logs */
+.log-view {
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.log-entry.tx {
+    background: rgba(66, 153, 225, 0.05);
+}
+
+.log-entry.rx {
+    background: rgba(72, 187, 120, 0.05);
+}
+
+.log-entry.error {
+    background: rgba(245, 101, 101, 0.1);
+}
+
+.log-entry .log-time {
+    width: 120px;
+    color: var(--text-muted);
+}
+
+.log-entry .log-dir {
+    width: 30px;
+    font-weight: 600;
+}
+
+.log-entry.tx .log-dir {
+    color: var(--info);
+}
+
+.log-entry.rx .log-dir {
+    color: var(--success);
+}
+
+.log-entry .log-ecu {
+    width: 80px;
+    color: var(--bmw-blue-light);
+}
+
+.log-entry .log-data {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: var(--spacing-xl);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-width: 400px;
+    width: 100%;
+}
+
+.modal-content h3 {
+    margin-bottom: var(--spacing-md);
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-light);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .chart-card {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .ecu-explorer, .did-browser, .can-view, .video-view {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .tabs {
+        overflow-x: auto;
+    }
+}
