@@ -1,6 +1,8 @@
+<img src="assets/logo.svg" alt="" width="88" height="88">
+
 # BMW i3 Diagnostics Platform (BMWi3net)
 
-A comprehensive diagnostic, programming, and development platform for the BMW i3 electric vehicle.
+Python tools for BMW i3 diagnostics, coding and ECU programming, with a web dashboard.
 
 ## Features
 

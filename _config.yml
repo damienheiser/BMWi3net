@@ -1,0 +1,17 @@
+remote_theme: arf-io/pages-theme
+plugins:
+  - jekyll-remote-theme
+title: "BMWi3net"
+description: "BMW i3 diagnostics in Python: live telemetry, ECU discovery, data identifiers and coding parameters."
+exclude:
+  - "bmw_cafd_parser.py"
+  - "bmw_calibration_tool.py"
+  - "bmw_dashboard_server.py"
+  - "bmw_ecu_lib.py"
+  - "bmw_hsfz.py"
+  - "bmw_i3_coding_params.py"
+  - "bmw_i3_database.py"
+  - "dashboard"
+  - "nbt_can_bridge.py"
+  - "nbt_video_bridge.py"
+  - "requirements.txt"
